@@ -3,8 +3,8 @@
 
 #include <sourcemod>
 #include <sdktools>
-
-#include <tfbr_projectiles>
+#include <entity>
+#include <vector>
 
 #define PLUGIN_VERSION "0.1.0"
 
@@ -29,6 +29,8 @@ ConVar g_cvDebug;
 float g_flNextThreatScan[MAXPLAYERS + 1];
 float g_flDodgeUntil[MAXPLAYERS + 1];
 float g_flDodgeSide[MAXPLAYERS + 1];
+
+#include <tfbr_projectiles>
 
 public void OnPluginStart()
 {
