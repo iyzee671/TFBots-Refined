@@ -1,6 +1,6 @@
 # Development roadmap
 
-The central goal is player-like TF2 bot movement and social behavior. The roadmap is ordered by dependency: a reliable movement controller comes before a larger collection of class tricks.
+The central goal is player-like TF2 bots: they should make sensible strategic route choices, traverse those routes with class-aware movement, and communicate with their team. Navigation and locomotion are equally foundational; class tricks come after the shared systems.
 
 ## 0.1 — Foundation
 
@@ -12,16 +12,38 @@ The central goal is player-like TF2 bot movement and social behavior. The roadma
 - [x] Compile against SourceMod 1.12 in GitHub Actions.
 - [ ] Create an in-game baseline test map/server checklist.
 
-## 0.2 — Movement controller (first major milestone)
+## 0.2 — Navigation diagnostics and mesh audit
+
+- [ ] Determine how to inspect TF2 nav areas and connections through supported SourceMod or optional native APIs.
+- [ ] Add read-only nav mesh diagnostics: area count, nearby area, connectivity, attributes, and transition details.
+- [ ] Add route inspection from a bot's current area to a requested objective/anchor.
+- [ ] Compare candidate path lengths and computed costs.
+- [ ] Add path visualization and debug output for the route actually selected.
+- [ ] Establish a reproducible ctf_doublecross test for the sewer-to-intel route.
+- [ ] Identify and correct missing nav coverage, broken connections, invalid restrictions, or unreachable transitions where the map mesh is responsible.
+- [ ] Keep original .nav files backed up before edits.
+
+## 0.3 — Route intelligence
+
+- [ ] Define validated map-specific route profiles and named route corridors.
+- [ ] Add stable map anchors that do not depend solely on fragile nav-area IDs.
+- [ ] Add tactical route scoring for distance, danger, sentries, congestion, class capability, and objective state.
+- [ ] Let different classes prefer different valid routes.
+- [ ] Make intelligence carriers account for route risk.
+- [ ] Add route commitment, cooldowns, and meaningful repath conditions to prevent oscillation.
+- [ ] Support temporary tactical waypoints and resume the original strategic goal afterward.
+- [ ] Preserve native TF2 objective and path-following behavior when Refined routing is disabled.
+
+## 0.4 — Movement controller
 
 - [ ] Add persistent per-bot movement state.
 - [ ] Add a single movement arbiter so modules cannot overwrite each other's forward/side/jump commands.
-- [ ] Add short-lived movement actions with expiry and release conditions.
+- [ ] Add short-lived movement actions with priorities, expiry times, and release conditions.
 - [ ] Preserve native bot path-following when no Refined maneuver is active.
 - [ ] Add debug reporting for active movement mode and action decisions.
 - [ ] Test movement with mixed-class bot groups.
 
-## 0.3 — Bunnyhop and air control
+## 0.5 — Bunnyhop and air control
 
 - [ ] Implement bot-only auto-hop input timing.
 - [ ] Track jump release, ground contact, and airborne transitions.
@@ -31,7 +53,7 @@ The central goal is player-like TF2 bot movement and social behavior. The roadma
 - [ ] Evaluate speed-cap handling separately from auto-hop timing.
 - [ ] Do not ship an engine memory patch as part of the default plugin behavior.
 
-## 0.4 — Class-specific combat movement
+## 0.6 — Class-specific combat movement
 
 ### Scout
 - [ ] Close distance based on loadout and target danger.
@@ -54,7 +76,7 @@ The central goal is player-like TF2 bot movement and social behavior. The roadma
 - [ ] Engineer building-aware positioning.
 - [ ] Spy cover-aware approach and disengagement.
 
-## 0.5 — Voice command system
+## 0.7 — Voice command system
 
 - [ ] Add an event-driven voice command dispatcher.
 - [ ] Add per-bot cooldowns and team-wide duplicate suppression.
@@ -64,7 +86,7 @@ The central goal is player-like TF2 bot movement and social behavior. The roadma
 - [ ] Add debug reasons for voice command selection.
 - [ ] Do not run repetitive idle chatter by default.
 
-## 0.6 — Social behavior
+## 0.8 — Social behavior
 
 - [ ] React to teammates and nearby voice commands.
 - [ ] Turn toward the player or teammate being addressed.
@@ -72,7 +94,7 @@ The central goal is player-like TF2 bot movement and social behavior. The roadma
 - [ ] Add safe, context-dependent taunts and celebrations.
 - [ ] Avoid multiple bots repeating the same response to one event.
 
-## 0.7 — Rare event-driven chat dialogue
+## 0.9 — Rare event-driven chat dialogue
 
 - [ ] Keep ordinary idle chat out of scope.
 - [ ] Add a separate opt-in event dialogue system.
@@ -81,7 +103,7 @@ The central goal is player-like TF2 bot movement and social behavior. The roadma
 - [ ] Limit the number of participants and messages in one exchange.
 - [ ] Ensure all chat can be disabled independently from voice commands.
 
-## 0.8 — Broader combat and teamwork
+## 1.0 — Broader combat and teamwork
 
 - [ ] Improve target selection and combat spacing without replacing native class AI.
 - [ ] Improve Medic healing-target decisions.
@@ -98,5 +120,5 @@ A feature should not be considered stable until:
 2. It preserves native navigation and objective behavior.
 3. It fails safely when required entity data is unavailable.
 4. It is tested in-game across classes, maps, and bot counts.
-5. It does not create persistent command conflicts or measurable server frame-time spikes.
+5. It does not create persistent route oscillation, movement conflicts, or measurable server frame-time spikes.
 6. Its limitations, dependencies, and configuration are documented.
