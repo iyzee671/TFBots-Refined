@@ -9,7 +9,7 @@ This roadmap describes the intended direction. Items are not promises of release
 - [x] Add bot-only command processing.
 - [x] Add an opt-in straight-projectile awareness prototype.
 - [x] Add a status command and debug output.
-- [ ] Compile against the project's minimum supported SourceMod version.
+- [x] Compile against the project's minimum supported SourceMod version (SourceMod 1.12 CI build).
 - [ ] Validate on a local TF2 server with different bot counts and map types.
 - [ ] Measure scan cost under load.
 
