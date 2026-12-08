@@ -37,7 +37,7 @@ This is deliberately a narrow first step. It does **not** yet model gravity, bou
 ## Requirements
 
 - Team Fortress 2
-- SourceMod 1.11 or newer
+- SourceMod 1.12 or newer
 - The standard SourceMod `sdktools` include/extension (distributed with SourceMod)
 
 No TF2Items, TF2Attributes, or other third-party extension is required by the current prototype.
