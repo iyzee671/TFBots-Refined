@@ -13,23 +13,27 @@ Choose a connected sequence of nav areas and transitions between the bot's curre
 ### Locomotion and combat movement
 Traverse the selected route using bunnyhops, jumps, strafes, class-specific movement, and temporary combat maneuvers. These systems must not silently replace the strategic goal.
 
-## 2. Why the Doublecross sewer issue matters
+## 2. Doublecross: sewer route is reachable, but not deliberately selected
 
-The reported behavior is that bots attacking the enemy intel on ctf_doublecross repeatedly use the front entrance and do not take the sewer route.
+**Updated in-game observation:** on ctf_doublecross, bots normally approach the enemy intel from the front/bridge side. They do reach the sewer route if they are knocked down beneath the bridge onto the lower railway area. From that lower position, they can continue through the sewer toward the intel.
 
-We should not immediately hard-code "use sewer." First determine why the route is not selected.
+This is important evidence:
 
-Possible causes:
+- The sewer nav areas and at least the downstream route from the lower railway area are probably present and traversable.
+- The problem is likely at or before the transition from the upper bridge/front approach to the lower railway/sewer approach, or in the strategic route decision that would cause the bot to take that transition.
+- It is no longer appropriate to treat the entire sewer corridor as simply missing or disconnected.
 
-1. **Missing nav areas:** part of the sewer or its entrance was never covered by the map's navigation mesh.
-2. **Disconnected areas:** the sewer entrance, tunnel, exit, or intel room are represented, but the adjacent-area connections do not form a continuous path.
-3. **Unreachable transition:** a connection exists but is rejected because of jump height, drop height, gap, or locomotion constraints.
-4. **Wrong team or map attributes:** a nav area or connection has a restriction or an incorrect map annotation.
-5. **Route cost:** the sewer route is valid but has a greater computed cost because of distance, danger, or other preferences.
-6. **Goal selection:** the bot is not actually planning toward the intended intel destination, or a strategic behavior keeps requesting a front-side approach.
-7. **Path execution:** the route is selected but the bot fails to traverse one of its transitions or repeatedly replans.
+We still need to distinguish several possibilities:
 
-These causes require different fixes. Route preferences cannot repair a disconnected mesh, and movement tweaks cannot solve a destination-selection problem.
+1. **Missing upper-to-lower connection:** the nav mesh may not contain a valid link from the upper approach down to the lower railway area.
+2. **Drop-height rejection:** a downward transition may be physically possible but excluded by the bot path cost because it exceeds the bot's accepted death-drop height.
+3. **Route cost:** a valid upper-to-lower path may exist, but the sewer route may be more expensive than the front entrance because of distance, danger, or route preferences.
+4. **Goal selection:** native strategic logic may request a front-side approach or fail to consider a lower-level approach as a useful route to the intel.
+5. **Path execution/repathing:** the transition may be selected but the bot may fail to execute it, or repeatedly replan before reaching it.
+
+The fact that a bot can proceed through the sewers after being knocked down is a useful diagnostic control. We should compare pathfinding from two starting states: (a) the normal upper bridge approach and (b) the lower railway position where sewer use is already observed. Determine the reachable route and cost from each state before changing the mesh or introducing a forced detour.
+
+Do not add an unconditional sewer waypoint yet. The desired fix is to make the lower route a valid, intentional tactical option while retaining the front entrance when it is actually the better choice.
 
 ## 3. Diagnostics before route changes
 
