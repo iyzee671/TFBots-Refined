@@ -273,10 +273,10 @@ public Action OnPlayerRunCmd(
         return Plugin_Continue;
     }
 
-    float forward[3];
+    float forwardVector[3];
     float right[3];
     float up[3];
-    GetAngleVectors(angles, forward, right, up);
+    GetAngleVectors(angles, forwardVector, right, up);
 
     right[2] = 0.0;
     float rightLength = SquareRoot((right[0] * right[0]) + (right[1] * right[1]));
