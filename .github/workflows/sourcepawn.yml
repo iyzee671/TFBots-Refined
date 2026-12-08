@@ -1,0 +1,42 @@
+name: SourcePawn build
+
+on:
+  push:
+    paths:
+      - "sourcemod/addons/scripting/**"
+      - ".github/workflows/sourcepawn.yml"
+  pull_request:
+    paths:
+      - "sourcemod/addons/scripting/**"
+      - ".github/workflows/sourcepawn.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Compile TFBots Refined
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up SourcePawn compiler
+        uses: rumblefrog/setup-sp@v1.3.1
+        with:
+          version: "1.12.x"
+
+      - name: Compile plugin
+        run: |
+          mkdir -p build
+          spcomp -i sourcemod/addons/scripting/include \
+            sourcemod/addons/scripting/tfbots_refined.sp \
+            -o build/tfbots_refined.smx
+
+      - name: Upload compiled plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfbots-refined
+          path: build/tfbots_refined.smx
+          if-no-files-found: error
