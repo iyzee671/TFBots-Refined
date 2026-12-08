@@ -1,0 +1,14 @@
+# SourcePawn compiler output
+*.smx
+*.tags
+
+# SourceMod runtime output
+*.log
+logs/
+cfg/sourcemod/
+
+# Editor / operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
