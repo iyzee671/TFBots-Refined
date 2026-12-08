@@ -18,7 +18,7 @@ Thanks for taking an interest in TFBots Refined.
 - Use descriptive `tfbr_` names for public ConVars and commands.
 - Keep reusable feature code in include files.
 - Document experimental features and keep them disabled by default until tested.
-- Target the SourceMod version listed in the README.
+- Target SourceMod 1.12 or newer, as listed in the README.
 
 ## Testing checklist
 
