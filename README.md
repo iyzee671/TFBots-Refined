@@ -4,23 +4,24 @@ A modular, server-side **Team Fortress 2 bot improvement project** built on Sour
 
 The goal is to make TF2's existing bots move and behave more like experienced players, while preserving the original bot system: class logic, game-mode behavior, and Valve's NextBot navigation remain in control unless a specific Refined feature is enabled.
 
-> **Project status: early development.** The current codebase is a compilable SourceMod foundation with an experimental projectile-threat prototype. The main development priority is a class-aware movement controller; in-game behavior has not yet been validated.
+> **Project status: early development.** The current codebase is a compilable SourceMod foundation with an experimental projectile-threat prototype. The main development priorities are navigation/route intelligence and a class-aware movement controller; in-game behavior has not yet been validated.
 
 ## Priorities
 
-1. **Movement first:** bunnyhop timing, coherent strafing, class-specific movement, and combat positioning.
-2. **Class behavior:** Scout double-jumps and close-range dueling; Heavy pre-revving and peeking around corners; later class-specific movement for the other classes.
-3. **Voice commands:** event-driven use of TF2's built-in voice menus, with cooldowns and context checks.
-4. **Social behavior:** respond to teammates, coordinate, acknowledge, and react to notable events.
-5. **Rare chat dialogues:** no idle bot chat. Only optional, short, event-triggered exchanges such as a dramatic kill streak, suspicious-looking play, or a rage moment.
+1. **Navigation:** audit map nav meshes, repair missing connectivity, and choose tactically useful routes rather than always taking the obvious path.
+2. **Movement:** bunnyhop timing, coherent strafing, class-specific movement, and combat positioning.
+3. **Class behavior:** Scout double-jumps and close-range dueling; Heavy pre-revving and peeking around corners; later class-specific movement for the other classes.
+4. **Voice commands:** event-driven use of TF2's built-in voice menus, with cooldowns and context checks.
+5. **Social behavior:** respond to teammates, coordinate, acknowledge, and react to notable events.
+6. **Rare chat dialogues:** no idle bot chat. Only optional, short, event-triggered exchanges such as a dramatic kill streak, suspicious-looking play, or a rage moment.
 
 ## Project approach
 
-TFBots Refined augments the user commands of the built-in bots. It should not replace their pathfinding or continuously fight the native bot's strategic navigation.
+TFBots Refined augments the user commands and route decisions of the built-in bots. It should not replace their class AI or continuously fight their strategic navigation.
 
-Behavior modules will make short-lived proposals to one movement controller. A single arbiter resolves conflicts between survival, class-specific combat maneuvers, obstacle handling, and traversal. State is tracked per bot, while expensive decisions are rate-limited instead of recomputed from scratch every command tick.
+The navigation system decides where to go and which route is appropriate. The movement controller decides how to traverse the chosen route. Combat movement may temporarily request a tactical detour, then return to the original strategic goal.
 
-See [docs/DESIGN.md](docs/DESIGN.md) for movement and social design details, and [docs/ROADMAP.md](docs/ROADMAP.md) for development stages.
+See [docs/DESIGN.md](docs/DESIGN.md) for movement and social design details, [docs/NAVIGATION.md](docs/NAVIGATION.md) for navmesh and route design, and [docs/ROADMAP.md](docs/ROADMAP.md) for milestones.
 
 ## Current prototype
 
@@ -45,7 +46,7 @@ This experiment is **disabled by default** and is not the central movement archi
 - SourceMod 1.12 or newer
 - The standard SourceMod sdktools include/extension (distributed with SourceMod)
 
-The current prototype does not require TF2Items or TF2Attributes. Deeper movement support may have optional dependencies where engine-level changes are necessary; these will be documented before use.
+The current prototype does not require TF2Items or TF2Attributes. Deeper navigation or movement integration may have optional dependencies where engine-level changes are necessary; these will be documented before use.
 
 ## Installation
 
@@ -75,9 +76,9 @@ See [docs/BUILDING.md](docs/BUILDING.md). GitHub Actions compiles the main plugi
 ## Design boundaries
 
 - Refined features should affect fake clients only unless explicitly documented otherwise.
-- Native TF2 navigation and objectives remain authoritative.
+- Native TF2 navigation and objectives remain authoritative until an optional route integration is explicitly enabled.
 - No arbitrary velocity injection to fake skill.
-- Any global engine physics patch must be explicit, optional, platform-validated, and separately documented.
+- Any global engine physics or native path-cost patch must be explicit, optional, platform-validated, and separately documented.
 - Normal bot chat is disabled by design. Rare event dialogue is a separate optional feature.
 - No hard-coded binary offsets or gamedata detours unless a feature cannot reasonably be implemented through supported SourceMod interfaces.
 
